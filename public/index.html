@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Amazon SmartLinks</title>
+    <meta
+      name="description"
+      content="Create Amazon smart links that open the Amazon app first and fall back to the browser."
+    >
+    <link rel="stylesheet" href="/styles.css?v=20260616">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="builder-view" class="workspace" aria-labelledby="builder-title">
+        <div class="workspace-header">
+          <p class="eyebrow">SmartLinks</p>
+          <h1 id="builder-title">Amazon app-first links</h1>
+          <p class="lede">Generate a shareable Instagram URL that keeps your Amazon affiliate link intact.</p>
+        </div>
+
+        <div class="builder-grid">
+          <form id="smartlink-form" class="tool-panel" novalidate>
+            <label class="field">
+              <span>Amazon URL</span>
+              <input
+                id="amazon-url"
+                name="amazonUrl"
+                type="url"
+                inputmode="url"
+                placeholder="https://www.amazon.com/dp/B08N5WRWNW?tag=yourtag-20"
+                autocomplete="off"
+                required
+              >
+            </label>
+
+            <label class="field">
+              <span>Link label</span>
+              <input
+                id="link-title"
+                name="linkTitle"
+                type="text"
+                placeholder="Kitchen find"
+                maxlength="80"
+                autocomplete="off"
+              >
+            </label>
+
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+
+            <button class="button primary" type="submit">Generate smart link</button>
+          </form>
+
+          <section id="result-panel" class="result-panel" aria-live="polite">
+            <div class="empty-state" id="empty-state">
+              <p class="eyebrow">Output</p>
+              <h2>Paste an Amazon link to start.</h2>
+            </div>
+
+            <div id="result-state" hidden>
+              <p class="eyebrow">Ready for Instagram</p>
+              <label class="field output-field">
+                <span>Smart link</span>
+                <input id="smart-link-output" type="text" readonly>
+              </label>
+
+              <div class="button-row">
+                <button id="copy-link" class="button primary" type="button">Copy</button>
+                <a id="preview-link" class="button secondary" href="/go/amazon?preview=1">Preview</a>
+                <a id="open-live-link" class="button text-link" href="/go/amazon">Open live link</a>
+              </div>
+
+              <label class="field output-field">
+                <span>Disclosure text</span>
+                <textarea id="disclosure-output" readonly>As an Amazon Associate I earn from qualifying purchases.</textarea>
+              </label>
+
+              <div class="qr-panel">
+                <div>
+                  <p class="eyebrow">Phone test</p>
+                  <h2>Scan before posting.</h2>
+                  <p id="qr-local-warning" class="qr-warning" hidden>
+                    This local QR points to this computer. Deploy first for phone testing.
+                  </p>
+                </div>
+                <div id="qr-code" class="qr-code-shell" aria-live="polite"></div>
+              </div>
+
+              <dl class="link-details">
+                <div>
+                  <dt>Destination</dt>
+                  <dd id="destination-host">amazon.com</dd>
+                </div>
+                <div>
+                  <dt>Fallback</dt>
+                  <dd>Same Amazon URL</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="redirect-view" class="redirect-shell" aria-labelledby="redirect-title" hidden>
+        <p class="eyebrow">SmartLinks</p>
+        <h1 id="redirect-title">Opening Amazon</h1>
+        <p id="redirect-copy" class="lede">Taking you to the Amazon app.</p>
+
+        <div class="destination-strip">
+          <span>Destination</span>
+          <strong id="redirect-destination">amazon.com</strong>
+        </div>
+
+        <p id="shortener-warning" class="notice" hidden>
+          Canonical Amazon product URLs open the app more reliably than shortened links.
+        </p>
+
+        <div class="button-row centered">
+          <a id="open-app-link" class="button primary" href="#">Open in Amazon</a>
+          <a id="browser-fallback-link" class="button secondary" href="#">Continue in browser</a>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js?v=20260616"></script>
+  </body>
+</html>

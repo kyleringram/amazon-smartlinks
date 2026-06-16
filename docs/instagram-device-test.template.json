@@ -1,0 +1,61 @@
+{
+  "smartlinksDeploymentUrl": "https://your-smartlinks-domain.example",
+  "amazonProductUrl": "https://www.amazon.com/dp/B08N5WRWNW?tag=yourtag-20",
+  "generatedSmartLink": "https://your-smartlinks-domain.example/go/amazon?u=...",
+  "testedAt": "YYYY-MM-DDTHH:MM:SSZ",
+  "tester": "",
+  "results": [
+    {
+      "platform": "ios",
+      "device": "iPhone model and iOS version",
+      "instagramVersion": "",
+      "amazonAppInstalled": true,
+      "amazonAppLoggedIn": true,
+      "entryPoint": "story | bio | dm | test-post",
+      "expected": "Instagram opens SmartLinks tap page, Open in Amazon opens Amazon app to product",
+      "actual": "",
+      "affiliateTagPresent": null,
+      "passed": null,
+      "notes": ""
+    },
+    {
+      "platform": "ios",
+      "device": "iPhone model and iOS version",
+      "instagramVersion": "",
+      "amazonAppInstalled": false,
+      "amazonAppLoggedIn": false,
+      "entryPoint": "story | bio | dm | test-post",
+      "expected": "Continue in browser opens same Amazon product page",
+      "actual": "",
+      "affiliateTagPresent": null,
+      "passed": null,
+      "notes": ""
+    },
+    {
+      "platform": "android",
+      "device": "Android model and OS version",
+      "instagramVersion": "",
+      "amazonAppInstalled": true,
+      "amazonAppLoggedIn": true,
+      "entryPoint": "story | bio | dm | test-post",
+      "expected": "Instagram opens Amazon app to product",
+      "actual": "",
+      "affiliateTagPresent": null,
+      "passed": null,
+      "notes": ""
+    },
+    {
+      "platform": "android",
+      "device": "Android model and OS version",
+      "instagramVersion": "",
+      "amazonAppInstalled": false,
+      "amazonAppLoggedIn": false,
+      "entryPoint": "story | bio | dm | test-post",
+      "expected": "Browser fallback opens same Amazon product page",
+      "actual": "",
+      "affiliateTagPresent": null,
+      "passed": null,
+      "notes": ""
+    }
+  ]
+}
