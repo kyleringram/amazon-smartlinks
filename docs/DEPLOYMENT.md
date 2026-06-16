@@ -36,7 +36,7 @@ This proves:
 
 - `/healthz` works.
 - Android Instagram user agents receive an Amazon app `intent://` URL.
-- iOS Instagram user agents receive the tap-to-open Amazon page.
+- iOS Instagram user agents receive an automatic Amazon Universal Link attempt page.
 - Desktop browsers fall back to the original Amazon URL.
 - Preview mode renders without redirecting.
 
@@ -85,11 +85,11 @@ Run the tests below with the Amazon Shopping app already installed and logged in
 
 1. Add the smart link to an Instagram Story, bio, or test post.
 2. Tap the link inside Instagram.
-3. Confirm the SmartLinks page shows `Open in Amazon`.
-4. Tap `Open in Amazon`.
-5. Confirm the Amazon app opens to the product.
-6. Return to Instagram and tap `Continue in browser`.
-7. Confirm the browser fallback opens the same product page.
+3. Confirm SmartLinks automatically attempts to open Amazon.
+4. Confirm the Amazon app opens to the product when iOS allows the Universal Link handoff.
+5. Return to Instagram and tap the same link again if you need to test the fallback page.
+6. If the app did not open automatically, tap `Open in Amazon`.
+7. Tap `Continue in browser` and confirm the browser fallback opens the same product page.
 
 ### Android
 
@@ -109,6 +109,6 @@ The goal is not just that the server responds correctly. The real launch gate is
 
 - Android opens the app when installed.
 - Android falls back to browser when not installed.
-- iPhone opens the app after the `Open in Amazon` tap.
+- iPhone automatically attempts to open the app, then still offers `Open in Amazon` as a manual recovery action.
 - iPhone browser fallback reaches the same product.
 - Affiliate tracking parameters remain present in every destination URL.

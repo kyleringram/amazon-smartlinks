@@ -110,11 +110,12 @@ async function checkIos(url, target) {
   });
   const body = await response.text();
 
-  assert.equal(response.status, 200, 'iOS Instagram should receive a tap-to-open page');
-  assert.match(body, /Open in Amazon/, 'iOS page should show the app-open action');
+  assert.equal(response.status, 200, 'iOS Instagram should receive an automatic app-open attempt page');
+  assert.match(body, /window\.location\.replace/, 'iOS page should automatically try the Amazon Universal Link');
+  assert.match(body, /Open in Amazon/, 'iOS page should keep a manual app-open action');
   assert.ok(body.includes(escapeHtml(target.href)), 'iOS page should link to the original Amazon URL');
   assert.ok(body.includes(escapeHtml(withBrowserFallback(target).href)), 'iOS page should include browser fallback URL');
-  checks.push('iOS tap-to-open page');
+  checks.push('iOS automatic app-open attempt page');
 }
 
 async function checkDesktop(url, target) {

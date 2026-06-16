@@ -5,7 +5,7 @@ A small no-dependency Node app for creating Amazon affiliate smart links for Ins
 The generated link points to this app's `/go/amazon` endpoint. When a shopper opens it:
 
 - Android receives an `intent://` URL targeted at the Amazon Shopping app with the original Amazon URL as `browser_fallback_url`.
-- iOS receives a tap-to-open page with an Amazon HTTPS link so Amazon's Universal Link association can open the Amazon app when the OS allows it.
+- iOS receives a page that automatically attempts the Amazon HTTPS Universal Link, with manual app-open and browser fallback buttons if iOS or Instagram blocks the handoff.
 - Desktop and unsupported browsers receive the original Amazon HTTPS URL.
 
 The original Amazon URL is preserved, including affiliate tags and other query parameters.
@@ -81,7 +81,7 @@ The verifier checks:
 
 - `/healthz` is reachable.
 - Android Instagram traffic receives an Amazon Shopping app `intent://` URL with browser fallback.
-- iOS Instagram traffic receives the tap-to-open Amazon page.
+- iOS Instagram traffic receives an automatic Amazon Universal Link attempt page.
 - Desktop traffic falls back to the original Amazon URL.
 - Preview mode renders without redirecting.
 
@@ -94,7 +94,7 @@ No third-party website can guarantee that Instagram will always open another app
 This app uses the strongest web-compatible path available:
 
 - Android: Chrome-supported intent URLs with encoded browser fallback.
-- iOS: Amazon HTTPS Universal Links from a user tap, with a browser fallback button.
+- iOS: an automatic Amazon HTTPS Universal Link attempt, with manual app-open and browser fallback buttons.
 - Preview mode: add `preview=1` to a generated link to inspect the target without redirecting.
 
 ## Reference Sources

@@ -17,7 +17,7 @@ It is a hosted redirect endpoint that:
 - preserves the original Amazon affiliate URL and tracking tag,
 - detects Android, iPhone, and desktop traffic,
 - opens Android through an Amazon Shopping app `intent://` link,
-- shows iPhone users an `Open in Amazon` tap page for Apple's Universal Link behavior,
+- automatically attempts Amazon's iPhone Universal Link and keeps manual app-open and browser fallback buttons,
 - falls back to the Amazon browser URL if the app path fails,
 - tries to expand `a.co` and `amzn.to` links to canonical Amazon URLs before opening the app.
 
@@ -46,7 +46,7 @@ Do not paste the raw Amazon affiliate URL into Beacons if the goal is app-first 
 
 ## What Still Needs Separate Hosting
 
-The SmartLinks app still needs its own public HTTPS host because Beacons link buttons only send visitors to URLs. The Android intent, iPhone tap page, short-link expansion, and fallback behavior are implemented by this app's server.
+The SmartLinks app still needs its own public HTTPS host because Beacons link buttons only send visitors to URLs. The Android intent, iPhone Universal Link attempt, short-link expansion, and fallback behavior are implemented by this app's server.
 
 Recommended host:
 

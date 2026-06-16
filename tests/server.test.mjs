@@ -27,7 +27,7 @@ test('redirects Android smart links to an intent URL with fallback', async () =>
   }
 });
 
-test('serves iOS smart links as a tap-to-open page', async () => {
+test('serves iOS smart links as an automatic app-open attempt page', async () => {
   const { baseUrl, close } = await startTestServer();
 
   try {
@@ -42,7 +42,8 @@ test('serves iOS smart links as a tap-to-open page', async () => {
     const body = await response.text();
 
     assert.equal(response.status, 200);
-    assert.match(body, /Open in Amazon/);
+    assert.match(body, /Opening Amazon/);
+    assert.match(body, /window\.location\.replace\("https:\/\/www\.amazon\.com\/dp\/B08N5WRWNW\?tag=creator-20"\)/);
     assert.match(body, /href="https:\/\/www\.amazon\.com\/dp\/B08N5WRWNW\?tag=creator-20"/);
     assert.match(body, /href="https:\/\/www\.amazon\.com\/dp\/B08N5WRWNW\?tag=creator-20&amp;nodl=1"/);
   } finally {

@@ -227,8 +227,8 @@ function renderOpenPage({ destination, fallbackUrl, summary, title }) {
     <main class="app-shell">
       <section class="redirect-shell" aria-labelledby="open-title">
         <p class="eyebrow">SmartLinks</p>
-        <h1 id="open-title">Open in Amazon</h1>
-        <p class="lede">Tap once to open this product in the Amazon app.</p>
+        <h1 id="open-title">Opening Amazon</h1>
+        <p class="lede">Trying to open this product in the Amazon app. If that does not work, continue in your browser.</p>
         <div class="destination-strip">
           <span>Destination</span>
           <strong>${escapeHtml(destinationLabel)}</strong>
@@ -240,6 +240,11 @@ function renderOpenPage({ destination, fallbackUrl, summary, title }) {
         </div>
       </section>
     </main>
+    <script>
+      window.setTimeout(() => {
+        window.location.replace(${escapeJsString(destination.href)});
+      }, 150);
+    </script>
   </body>
 </html>`;
 }
@@ -251,6 +256,10 @@ function escapeHtml(value) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+function escapeJsString(value) {
+  return JSON.stringify(String(value)).replace(/</g, '\\u003c');
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
